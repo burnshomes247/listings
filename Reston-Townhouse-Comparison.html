@@ -95,19 +95,19 @@
 <h2>Median Sale Price, 2010&ndash;2026</h2>
 <div class="chartbox">
   <div class="canvas-wrap"><canvas id="medianChart" aria-label="Median sale price by year"></canvas></div>
-  <div class="note">Median closed price by year. Fieldthorn 915 sf: $316,750 in 2010 to $487,000 in 2026. Newport Spring: $428,000 in 2010 to $724,500 in 2025 (all 3-bedroom sizes, 1,390&ndash;1,552 sf). Newport Spring had no sales in 2011, 2012, 2020, 2024 or 2026.</div>
+  <div class="note">Median closed price by year. All closed sales in each development. Fieldthorn (188 sales): $315,000 in 2010 to $499,000 in 2026. Newport Spring (30 sales): $428,000 in 2010 to $724,500 in 2025. Newport Spring had no sales in 2011, 2012, 2020, 2024 or 2026.</div>
 </div>
 
 <h2>Price per Square Foot, 2010&ndash;2026</h2>
 <div class="chartbox">
   <div class="canvas-wrap"><canvas id="priceChart" aria-label="Median sale price per square foot by year"></canvas></div>
-  <div class="note">Median closed price per above-grade sq ft by year. Trend since 2010: Fieldthorn 915 sf +3.5%/yr &middot; Fieldthorn 952 sf +4.1%/yr &middot; Newport Spring +3.3%/yr. Newport Spring had no sales in 2011, 2012, 2020, 2024 or 2026.</div>
+  <div class="note">Median closed price per above-grade sq ft by year. Trend since 2010: Fieldthorn +3.7%/yr &middot; Newport Spring +3.3%/yr. Newport Spring had no sales in 2011, 2012, 2020, 2024 or 2026.</div>
 </div>
 
 <h2>Monthly Rent, 2019&ndash;2026</h2>
 <div class="chartbox">
   <div class="canvas-wrap"><canvas id="rentChart" aria-label="Median monthly rent by year"></canvas></div>
-  <div class="note">Median lease by year. Since 2021: Fieldthorn 2-bedroom up about 5%/yr &middot; Newport Spring 3-bedroom up about 3.7%/yr.</div>
+  <div class="note">Median lease by year, all leases in each development. Since 2021: Fieldthorn up about 5%/yr &middot; Newport Spring up about 3.7%/yr.</div>
 </div>
 
 <h2>As a Rental &middot; All Cash</h2>
@@ -122,8 +122,8 @@
     <tr><td>Net income</td><td>$20,882 / yr</td><td>$22,496 / yr</td></tr>
     <tr><td>Monthly cash flow</td><td>$1,740</td><td>$1,875</td></tr>
     <tr class="key"><td>Cash return (cap rate)</td><td>4.3%</td><td>3.2%</td></tr>
-    <tr><td>Appreciation since 2010</td><td>3.5% / yr</td><td>3.3% / yr</td></tr>
-    <tr class="key"><td>Est. total return</td><td>About 7.8% / yr</td><td>About 6.5% / yr</td></tr>
+    <tr><td>Appreciation since 2010</td><td>3.7% / yr</td><td>3.3% / yr</td></tr>
+    <tr class="key"><td>Est. total return</td><td>About 8.0% / yr</td><td>About 6.5% / yr</td></tr>
   </tbody>
 </table>
 </div>
@@ -132,7 +132,7 @@
 <h2>Summary</h2>
 <div class="frame">
 <ul class="points">
-  <li><b>Appreciation is about even</b>Both developments have gained roughly 3.3&ndash;3.5% a year since 2010. Newport Spring has fewer sales, so its trend is less certain.</li>
+  <li><b>Appreciation is about even</b>Both developments have gained roughly 3.3&ndash;3.7% a year since 2010. Newport Spring has far fewer sales (30 vs. 188), so its trend is less certain.</li>
   <li><b>Fieldthorn earns more per dollar</b>A 4.3% cash return versus 3.2%, or about $1,100 more a year per $100,000 invested.</li>
   <li><b>The gap narrows with negotiation</b>At about $650,000 for Newport Spring and $2,700 rent at Fieldthorn, the difference is closer to 0.6 points.</li>
   <li><b>How it will be used matters most</b>As a pure rental, Fieldthorn has the edge: $215,000 less cash, more income per dollar and easier resale. As a home, Newport Spring offers a third bedroom, a garage and nearly twice the space, and is reasonable at the right price.</li>
@@ -150,11 +150,10 @@
 </div>
 <script>
 const yrs=[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
-const f915=[346,340,341,359,375,365,378,383,399,435,435,459,515,519,505,585,532];
-const f952=[300,330,297,341,362,326,336,342,370,388,425,431,458,451,525,523,538];
+const fth=[322,339,324,350,360,362,358,365,385,366,429,447,482,496,515,530,538];
 const nps =[287,null,null,324,319,310,341,320,346,339,null,400,399,427,null,475,null];
 const ryrs=[2019,2020,2021,2022,2023,2024,2025,2026];
-const fr=[null,null,2200,2300,2475,2650,2800,2750];
+const fr=[null,null,2200,2288,2525,2675,2800,2750];
 const nr=[2550,2500,2775,2775,3150,3200,3175,3400];
 const C={fth:'#3a6ea5',f952:'#b3872a',nps:'#a3402c',ink:'#1f2a37',muted:'#5a6472',grid:'#ebe6d8'};
 
@@ -186,22 +185,20 @@ function opts(yfmt){return{responsive:true,maintainAspectRatio:false,layout:{pad
 const k=v=>'$'+Math.round(v/1000)+'K';
 new Chart(document.getElementById('medianChart'),{type:'line',plugins:[endLabels],
   data:{labels:yrs,datasets:[
-    line('Fieldthorn 2BR (915 sf)',[316750,311500,312000,328500,343200,333638,346125,350000,365000,398000,398000,420000,471500,475000,462000,535000,487000],C.fth,k,9),
-    line('Fieldthorn 1+1BR (952 sf)',[285250,314000,282500,324500,345000,310000,320000,326000,352000,369500,405000,410000,436100,429000,500000,498000,512500],C.f952,k,-9),
-    line('Newport Spring 3BR',[428000,null,null,455000,495000,443500,530000,479000,496000,499975,null,579500,620000,637000,null,724500,null],C.nps,k,0)]},
+    line('Fieldthorn',[315000,313000,309000,329000,345000,332250,333500,348000,360950,393000,405000,418500,457000,462500,500000,501000,499000],C.fth,k,0),
+    line('Newport Spring',[428000,null,null,455000,495000,443500,530000,479000,496000,499975,null,579500,620000,637000,null,724500,null],C.nps,k,0)]},
   options:(o=>{o.plugins.tooltip.callbacks.label=c=>' '+c.dataset.label+': '+(c.raw==null?'no sales':money(c.raw));return o;})(opts(k))});
 
 new Chart(document.getElementById('priceChart'),{type:'line',plugins:[endLabels],
   data:{labels:yrs,datasets:[
-    line('Fieldthorn 2BR (915 sf)',f915,C.fth,v=>'$'+v,9),
-    line('Fieldthorn 1+1BR (952 sf)',f952,C.f952,v=>'$'+v,-9),
-    line('Newport Spring 3BR',nps,C.nps,v=>'$'+v,0)]},
+    line('Fieldthorn',fth,C.fth,v=>'$'+v,0),
+    line('Newport Spring',nps,C.nps,v=>'$'+v,0)]},
   options:opts(v=>'$'+v)});
 
 new Chart(document.getElementById('rentChart'),{type:'line',plugins:[endLabels],
   data:{labels:ryrs,datasets:[
-    line('Fieldthorn 2BR',fr,C.fth,money,0),
-    line('Newport Spring 3BR',nr,C.nps,money,0)]},
+    line('Fieldthorn',fr,C.fth,money,0),
+    line('Newport Spring',nr,C.nps,money,0)]},
   options:opts(money)});
 </script>
 </body>
