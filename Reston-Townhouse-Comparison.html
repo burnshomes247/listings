@@ -96,6 +96,12 @@
   </div>
 </div>
 
+<h2>Median Sale Price, 2010&ndash;2026</h2>
+<div class="chartbox">
+  <div class="canvas-wrap"><canvas id="medianChart" aria-label="Median sale price by year"></canvas></div>
+  <div class="note">Median closed price by year. Fieldthorn 915 sf: $316,750 in 2010 to $487,000 in 2026. Newport Spring: $428,000 in 2010 to $724,500 in 2025 (all 3-bedroom sizes, 1,390&ndash;1,552 sf). Newport Spring had no sales in 2011, 2012, 2020, 2024 or 2026.</div>
+</div>
+
 <h2>Price per Square Foot, 2010&ndash;2026</h2>
 <div class="chartbox">
   <div class="canvas-wrap"><canvas id="priceChart" aria-label="Median sale price per square foot by year"></canvas></div>
@@ -179,6 +185,14 @@ function opts(yfmt){return{responsive:true,maintainAspectRatio:false,layout:{pad
       callbacks:{label:c=>' '+c.dataset.label+': '+(c.raw==null?'no sales':yfmt(c.raw))}}},
   scales:{x:{grid:{display:false},border:{color:'#bfb6a0'},ticks:{maxRotation:0,autoSkip:true,autoSkipPadding:12}},
           y:{grid:{color:C.grid},border:{display:false},ticks:{callback:yfmt}}}};}
+
+const k=v=>'$'+Math.round(v/1000)+'K';
+new Chart(document.getElementById('medianChart'),{type:'line',plugins:[endLabels],
+  data:{labels:yrs,datasets:[
+    line('Fieldthorn 2BR (915 sf)',[316750,311500,312000,328500,343200,333638,346125,350000,365000,398000,398000,420000,471500,475000,462000,535000,487000],C.fth,k,9),
+    line('Fieldthorn 1+1BR (952 sf)',[285250,314000,282500,324500,345000,310000,320000,326000,352000,369500,405000,410000,436100,429000,500000,498000,512500],C.f952,k,-9),
+    line('Newport Spring 3BR',[428000,null,null,455000,495000,443500,530000,479000,496000,499975,null,579500,620000,637000,null,724500,null],C.nps,k,0)]},
+  options:(o=>{o.plugins.tooltip.callbacks.label=c=>' '+c.dataset.label+': '+(c.raw==null?'no sales':money(c.raw));return o;})(opts(k))});
 
 new Chart(document.getElementById('priceChart'),{type:'line',plugins:[endLabels],
   data:{labels:yrs,datasets:[
