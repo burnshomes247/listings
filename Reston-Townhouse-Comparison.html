@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reston Townhouse Comparison | BURNSHOMES</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-359RJ8YZZY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-359RJ8YZZY');</script>
+<style>
+  :root{--cream:#f5f2ea;--navy:#072d5e;--steel:#5889b4;--brick:#a3402c;--gold:#b3872a;--ink:#1f2a37;--muted:#5a6472;--line:#d9d2c0;
+        --fth:#3a6ea5;--f952:#b3872a;--nps:#a3402c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:36px 22px 60px}
+  header{text-align:center;margin-bottom:34px}
+  header a img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px}
+  h1{font-size:36px;color:var(--navy);text-transform:uppercase;letter-spacing:1px;line-height:1.2}
+  .sub{font-size:18px;color:var(--muted);margin-top:8px}
+  h2{font-size:26px;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin:46px 0 16px}
+  .frame{border:4px double var(--navy);background:#fff;padding:24px 26px}
+  .verdict{text-align:center}
+  .verdict .big{font-size:26px;color:var(--navy);font-weight:bold;line-height:1.35}
+  .verdict p{margin-top:10px;font-size:18px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{border:4px double var(--navy);background:#fff;padding:20px 22px}
+  .card .tag{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  .card h3{font-size:21px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+  .card .price{font-size:32px;font-weight:bold;margin:6px 0 10px}
+  .card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:17px}
+  .card dt{color:var(--muted);text-transform:uppercase;font-size:15px;letter-spacing:.4px;padding-top:2px}
+  .card dd{text-align:right}
+  .chartbox{border:4px double var(--navy);background:#fff;padding:18px 18px 10px}
+  .chartbox .note{font-size:15px;color:var(--muted);margin-top:8px}
+  .canvas-wrap{position:relative;height:340px}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:17px}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{text-transform:uppercase;font-size:15px;letter-spacing:.5px;color:var(--navy);border-bottom:2px solid var(--navy)}
+  tr.key td{font-weight:bold}
+  .tablebox{border:4px double var(--navy)}
+  .assume{font-size:15px;color:var(--muted);margin-top:10px}
+  ul.points{list-style:none}
+  ul.points li{padding:14px 0 14px 0;border-bottom:1px solid var(--line)}
+  ul.points li:last-child{border-bottom:none}
+  ul.points b{color:var(--navy);text-transform:uppercase;font-size:16px;letter-spacing:.5px;display:block;margin-bottom:2px}
+  footer{margin-top:54px;text-align:center;font-size:17px;line-height:1.7}
+  footer .src{font-size:15px;color:var(--muted);margin-bottom:22px}
+  footer a{color:var(--ink);text-decoration:none}
+  @media (max-width:720px){.cards{grid-template-columns:1fr}h1{font-size:28px}h2{font-size:22px}.canvas-wrap{height:280px}th,td{padding:9px 8px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a href="https://burnshomes.com"><img src="https://raw.githubusercontent.com/burnshomes247/listings/main/burnshomes-logo.png" alt="BURNSHOMES"></a>
+  <h1>Reston Townhouse Comparison</h1>
+  <div class="sub">Fieldthorn vs. Newport Spring &middot; Reston, VA 20194 &middot; December 2026</div>
+</header>
+
+<div class="frame verdict">
+  <div class="big">Fieldthorn is the stronger investment.<br>Newport Spring is the bigger home.</div>
+  <p>Both have appreciated at about the same pace since 2010. Fieldthorn costs less, rents for more per dollar, loses less each month and sells more often.</p>
+</div>
+
+<h2>The Two Homes</h2>
+<div class="cards">
+  <div class="card">
+    <h3><span class="tag" style="background:var(--fth)"></span>1606 Fieldthorn Dr</h3>
+    <div class="price">$485,000</div>
+    <dl>
+      <dt>Beds / Baths</dt><dd>2 / 2 full</dd>
+      <dt>Finished Sq Ft</dt><dd>915 above / 1,133 total</dd>
+      <dt>Price / Sq Ft</dt><dd>$530</dd>
+      <dt>Parking</dt><dd>2 assigned spaces</dd>
+      <dt>HOA</dt><dd>$206 / mo</dd>
+      <dt>Taxes</dt><dd>$5,688 / yr</dd>
+      <dt>Days on Market</dt><dd>58 (cut 7.6%)</dd>
+      <dt>Updates</dt><dd>Renovated 2024</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3><span class="tag" style="background:var(--nps)"></span>1432 Newport Spring Ct</h3>
+    <div class="price">$699,999</div>
+    <dl>
+      <dt>Beds / Baths</dt><dd>3 / 2 full, 2 half</dd>
+      <dt>Finished Sq Ft</dt><dd>1,432 above / 2,102 total</dd>
+      <dt>Price / Sq Ft</dt><dd>$489</dd>
+      <dt>Parking</dt><dd>Garage + driveway</dd>
+      <dt>HOA</dt><dd>$269 / mo</dd>
+      <dt>Taxes</dt><dd>$8,314 / yr</dd>
+      <dt>Days on Market</dt><dd>102 (cut 3.4%)</dd>
+      <dt>Updates</dt><dd>Roof 2024, HVAC 2026</dd>
+    </dl>
+  </div>
+</div>
+
+<h2>Price per Square Foot, 2010&ndash;2026</h2>
+<div class="chartbox">
+  <div class="canvas-wrap"><canvas id="priceChart" aria-label="Median sale price per square foot by year"></canvas></div>
+  <div class="note">Median closed price per above-grade sq ft by year. Trend since 2010: Fieldthorn 915 sf +3.5%/yr &middot; Fieldthorn 952 sf +4.1%/yr &middot; Newport Spring +3.3%/yr. Newport Spring had no sales in 2011, 2012, 2020, 2024 or 2026.</div>
+</div>
+
+<h2>Monthly Rent, 2019&ndash;2026</h2>
+<div class="chartbox">
+  <div class="canvas-wrap"><canvas id="rentChart" aria-label="Median monthly rent by year"></canvas></div>
+  <div class="note">Median lease by year. Since 2021: Fieldthorn 2-bedroom up about 5%/yr &middot; Newport Spring 3-bedroom up about 3.7%/yr.</div>
+</div>
+
+<h2>As a Rental</h2>
+<div class="tablebox">
+<table>
+  <thead><tr><th></th><th>1606 Fieldthorn</th><th>1432 Newport Spring</th></tr></thead>
+  <tbody>
+    <tr><td>Purchase price</td><td>$485,000</td><td>$699,999</td></tr>
+    <tr><td>Estimated rent</td><td>$2,800</td><td>$3,300</td></tr>
+    <tr><td>Annual rent / price</td><td>6.9%</td><td>5.7%</td></tr>
+    <tr><td>Cap rate</td><td>4.3%</td><td>3.2%</td></tr>
+    <tr><td>Down payment (20%)</td><td>$97,000</td><td>$140,000</td></tr>
+    <tr><td>Mortgage payment</td><td>$2,647</td><td>$3,820</td></tr>
+    <tr class="key"><td>Monthly cash flow</td><td>&minus;$900</td><td>&minus;$1,950</td></tr>
+    <tr><td>Down payment to break even</td><td>About 47%</td><td>About 61%</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="assume">Assumes 20% down at 7.25% for 30 years, 5% vacancy, 5% maintenance, insurance $1,200 (Fieldthorn) and $1,600 (Newport Spring), self-managed. Cap rate is net operating income divided by price.</div>
+
+<h2>Worth Knowing</h2>
+<div class="frame">
+<ul class="points">
+  <li><b>Easier to resell</b>Fieldthorn has had about 5 sales a year for this floor plan alone. Newport Spring averages about 2.</li>
+  <li><b>Fieldthorn is soft right now</b>Several units are listed at once, and two rentals have sat for 50&ndash;82 days. Plan on $2,700&ndash;$2,800 rent, not $3,000.</li>
+  <li><b>Newport Spring has room to negotiate</b>102 days on market with concessions offered. This unit sold for $500,000 in April 2017.</li>
+  <li><b>Neither cash flows at today&rsquo;s rates</b>The return on either comes from appreciation and paying down the loan, unless the down payment is much larger.</li>
+</ul>
+</div>
+
+<footer>
+  <div class="src">Source: Bright MLS closed sales and leases, 2010&ndash;2026. Information deemed reliable but not guaranteed.</div>
+  <div>MIKE BURNS</div>
+  <div>BURNSHOMES &middot; RLAH Real Estate</div>
+  <div><a href="tel:7034032022">(703) 403-2022</a> &middot; <a href="mailto:mike@burnshomes.com">mike@burnshomes.com</a> &middot; <a href="https://burnshomes.com">burnshomes.com</a></div>
+  <div>Licensed in VA, MD &amp; DC</div>
+</footer>
+
+</div>
+<script>
+const yrs=[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+const f915=[346,340,341,359,375,365,378,383,399,435,435,459,515,519,505,585,532];
+const f952=[300,330,297,341,362,326,336,342,370,388,425,431,458,451,525,523,538];
+const nps =[287,null,null,324,319,310,341,320,346,339,null,400,399,427,null,475,null];
+const ryrs=[2019,2020,2021,2022,2023,2024,2025,2026];
+const fr=[null,null,2200,2300,2475,2650,2800,2750];
+const nr=[2550,2500,2775,2775,3150,3200,3175,3400];
+const C={fth:'#3a6ea5',f952:'#b3872a',nps:'#a3402c',ink:'#1f2a37',muted:'#5a6472',grid:'#ebe6d8'};
+
+Chart.defaults.font.family="Georgia, 'Times New Roman', serif";
+Chart.defaults.font.size=15;
+Chart.defaults.color=C.muted;
+
+const endLabels={id:'endLabels',afterDatasetsDraw(chart){
+  const {ctx}=chart;ctx.save();ctx.font="bold 14px Georgia";ctx.fillStyle=C.ink;ctx.textBaseline='middle';
+  chart.data.datasets.forEach((ds,i)=>{const meta=chart.getDatasetMeta(i);if(meta.hidden)return;
+    let j=ds.data.length-1;while(j>=0&&ds.data[j]==null)j--;if(j<0)return;
+    const p=meta.data[j];const v=ds.data[j];ctx.textAlign='left';
+    ctx.fillText(ds.fmt(v),p.x+8,p.y+(ds.dy||0));});
+  ctx.restore();}};
+
+function line(label,data,color,fmt,dy){return{label,data,borderColor:color,backgroundColor:color,borderWidth:2,
+  pointRadius:4,pointHoverRadius:6,pointBorderColor:'#fff',pointBorderWidth:2,spanGaps:true,tension:0,fmt,dy};}
+
+const money=v=>'$'+v.toLocaleString();
+function opts(yfmt){return{responsive:true,maintainAspectRatio:false,layout:{padding:{right:64,top:6}},
+  interaction:{mode:'index',intersect:false},
+  plugins:{legend:{position:'top',align:'start',labels:{usePointStyle:true,pointStyle:'circle',boxWidth:10,boxHeight:10,color:C.ink,padding:18}},
+    tooltip:{backgroundColor:'#fff',titleColor:C.ink,bodyColor:C.ink,borderColor:'#d9d2c0',borderWidth:1,padding:12,usePointStyle:true,
+      titleFont:{family:'Georgia',size:15,weight:'bold'},bodyFont:{family:'Georgia',size:15},
+      callbacks:{label:c=>' '+c.dataset.label+': '+(c.raw==null?'no sales':yfmt(c.raw))}}},
+  scales:{x:{grid:{display:false},border:{color:'#bfb6a0'},ticks:{maxRotation:0,autoSkip:true,autoSkipPadding:12}},
+          y:{grid:{color:C.grid},border:{display:false},ticks:{callback:yfmt}}}};}
+
+new Chart(document.getElementById('priceChart'),{type:'line',plugins:[endLabels],
+  data:{labels:yrs,datasets:[
+    line('Fieldthorn 2BR (915 sf)',f915,C.fth,v=>'$'+v,9),
+    line('Fieldthorn 1+1BR (952 sf)',f952,C.f952,v=>'$'+v,-9),
+    line('Newport Spring 3BR',nps,C.nps,v=>'$'+v,0)]},
+  options:opts(v=>'$'+v)});
+
+new Chart(document.getElementById('rentChart'),{type:'line',plugins:[endLabels],
+  data:{labels:ryrs,datasets:[
+    line('Fieldthorn 2BR',fr,C.fth,money,0),
+    line('Newport Spring 3BR',nr,C.nps,money,0)]},
+  options:opts(money)});
+</script>
+</body>
+</html>
